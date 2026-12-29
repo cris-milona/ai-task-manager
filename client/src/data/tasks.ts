@@ -1,4 +1,4 @@
-import type { Task } from "../types/types";
+import type { Task } from "@shared/types";
 
 export const sampleTasks: Task[] = [
   {

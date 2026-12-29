@@ -20,6 +20,7 @@ import type { Task } from "@shared/types";
 
 interface TaskCardProps {
   task: Task;
+  onSubtaskToggle: (taskId: string, subtaskId: string) => void;
 }
 
 const priorityColors: Record<string, "error" | "warning" | "success"> = {
@@ -28,7 +29,7 @@ const priorityColors: Record<string, "error" | "warning" | "success"> = {
   Low: "success",
 };
 
-export const TaskCard = ({ task }: TaskCardProps) => {
+export const TaskCard = ({ task, onSubtaskToggle }: TaskCardProps) => {
   const theme = useTheme();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -83,7 +84,8 @@ export const TaskCard = ({ task }: TaskCardProps) => {
                   variant="caption"
                   sx={{ color: theme.palette.text.secondary }}
                 >
-                  {task.subtasks.length} subtasks
+                  {task.subtasks.length}{" "}
+                  {task.subtasks.length === 1 ? "subtask" : "subtasks"}
                 </Typography>
               )}
             </Box>
@@ -138,7 +140,12 @@ export const TaskCard = ({ task }: TaskCardProps) => {
 
         <Divider sx={{ mb: 2 }} />
 
-        {task.subtasks && <SubtaskList subtasks={task.subtasks} />}
+        {task.subtasks && (
+          <SubtaskList
+            subtasks={task.subtasks}
+            onToggle={(subtaskId) => onSubtaskToggle(task.id, subtaskId)}
+          />
+        )}
       </Drawer>
     </>
   );

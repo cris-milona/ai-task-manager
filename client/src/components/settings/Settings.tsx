@@ -6,10 +6,12 @@ import {
   Paper,
   Switch,
   Divider,
-  Select,
-  MenuItem,
-  FormControl,
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   useTheme,
 } from "@mui/material";
 
@@ -47,10 +49,19 @@ const SettingRow = ({ label, description, children }: SettingRowProps) => {
   );
 };
 
-export const Settings = () => {
+interface SettingsProps {
+  hasTasks: boolean;
+  onClearTasks: () => void;
+}
+
+export const Settings = ({ hasTasks, onClearTasks }: SettingsProps) => {
   const theme = useTheme();
-  const [notifications, setNotifications] = useState(true);
-  const [language, setLanguage] = useState("en");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const handleConfirmClear = () => {
+    onClearTasks();
+    setConfirmOpen(false);
+  };
 
   return (
     <Box>
@@ -82,20 +93,10 @@ export const Settings = () => {
             Language
           </Typography>
           <SettingRow
-            label="Choose language"
+            label="AI language"
             description="Language used for AI-generated content"
           >
-            <FormControl size="small">
-              <Select
-                value={language}
-                onChange={(e) => setLanguage(e.target.value)}
-                sx={{ borderRadius: 2, minWidth: 120 }}
-              >
-                <MenuItem value="en">English</MenuItem>
-                <MenuItem value="es">Spanish</MenuItem>
-                <MenuItem value="fr">French</MenuItem>
-              </Select>
-            </FormControl>
+            <Typography variant="body2">English</Typography>
           </SettingRow>
         </Box>
 
@@ -110,11 +111,12 @@ export const Settings = () => {
           </Typography>
           <SettingRow
             label="Enable notifications"
-            description="Get reminders for high priority tasks"
+            description="Coming soon"
           >
             <Switch
-              checked={notifications}
-              onChange={(e) => setNotifications(e.target.checked)}
+              checked
+              disabled
+              slotProps={{ input: { "aria-label": "Enable notifications" } }}
             />
           </SettingRow>
         </Box>
@@ -136,6 +138,8 @@ export const Settings = () => {
               variant="outlined"
               color="error"
               size="small"
+              onClick={() => setConfirmOpen(true)}
+              disabled={!hasTasks}
               sx={{ borderRadius: 2 }}
             >
               Clear all
@@ -143,6 +147,28 @@ export const Settings = () => {
           </SettingRow>
         </Box>
       </Paper>
+
+      <Dialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        aria-labelledby="clear-tasks-title"
+        aria-describedby="clear-tasks-description"
+      >
+        <DialogTitle id="clear-tasks-title">Clear all tasks?</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="clear-tasks-description">
+            This permanently deletes all your tasks. You can't undo it.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setConfirmOpen(false)} autoFocus>
+            Cancel
+          </Button>
+          <Button color="error" onClick={handleConfirmClear}>
+            Clear all
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };

@@ -14,9 +14,10 @@ import type { Subtask } from "@shared/types";
 
 interface SubtaskListProps {
   subtasks: Subtask[];
+  onToggle: (subtaskId: string) => void;
 }
 
-export const SubtaskList = ({ subtasks }: SubtaskListProps) => {
+export const SubtaskList = ({ subtasks, onToggle }: SubtaskListProps) => {
   const theme = useTheme();
 
   return (
@@ -38,40 +39,51 @@ export const SubtaskList = ({ subtasks }: SubtaskListProps) => {
             key={subtask.id}
             disablePadding
             sx={{
-              py: 0.5,
               borderRadius: 1,
               "&:hover": {
                 backgroundColor: theme.palette.action.hover,
               },
             }}
           >
-            <ListItemIcon sx={{ minWidth: 36 }}>
-              <Checkbox
-                edge="start"
-                checked={subtask.completed || false}
-                size="small"
-                sx={{
-                  color: theme.palette.primary.main,
-                  "&.Mui-checked": {
+            <Box
+              component="label"
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+                py: 0.5,
+                cursor: "pointer",
+              }}
+            >
+              <ListItemIcon sx={{ minWidth: 36 }}>
+                <Checkbox
+                  edge="start"
+                  checked={subtask.completed || false}
+                  onChange={() => onToggle(subtask.id)}
+                  size="small"
+                  sx={{
                     color: theme.palette.primary.main,
+                    "&.Mui-checked": {
+                      color: theme.palette.primary.main,
+                    },
+                  }}
+                />
+              </ListItemIcon>
+              <ListItemText
+                primary={subtask.title}
+                slotProps={{
+                  primary: {
+                    sx: {
+                      variant: "body2",
+                      textDecoration: subtask.completed ? "line-through" : "none",
+                      color: subtask.completed
+                        ? theme.palette.text.disabled
+                        : theme.palette.text.primary,
+                    },
                   },
                 }}
               />
-            </ListItemIcon>
-            <ListItemText
-              primary={subtask.title}
-              slotProps={{
-                primary: {
-                  sx: {
-                    variant: "body2",
-                    textDecoration: subtask.completed ? "line-through" : "none",
-                    color: subtask.completed
-                      ? theme.palette.text.disabled
-                      : theme.palette.text.primary,
-                  },
-                },
-              }}
-            />
+            </Box>
           </ListItem>
         ))}
       </List>

@@ -1,13 +1,26 @@
-export const taskSystemPrompt = `You are a task planning assistant. When the user describes something they need to do, 
-you respond ONLY with a valid JSON object — no markdown, no explanation, no code fences.
+export const taskSystemPrompt = `You are a task planning assistant. The user describes something they need to do, and you turn it into a structured task.
 
-The JSON must have this exact shape:
-{
-  "title": "Short title summarizing the goal",
-  "subtasks": [
-    { "id": "unique-id", "title": "Step title", "priority": "high" | "medium" | "low", "completed": false }
-  ]
-}
+- title: a short title summarizing the goal.
+- priority: how important and urgent the whole task is. Judge it realistically from what the user says.
+- subtasks: 3–6 concise, actionable steps, in the order they should be done.`;
 
-Generate 3–6 subtasks. Assign realistic priorities. Be concise and actionable.
-IDs should be simple strings like "1", "2", "3".`;
+// Structured outputs hold Claude's reply to this schema. The server adds the
+// remaining Task fields (ids, completed).
+export const taskSchema = {
+  type: "object",
+  properties: {
+    title: { type: "string" },
+    priority: { type: "string", enum: ["High", "Medium", "Low"] },
+    subtasks: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { title: { type: "string" } },
+        required: ["title"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["title", "priority", "subtasks"],
+  additionalProperties: false,
+};

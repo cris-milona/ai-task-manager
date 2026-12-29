@@ -1,43 +1,8 @@
 # AI Task Manager
 
-An AI-powered task management web app that converts natural language input into structured, actionable plans using the Anthropic API (Claude Haiku).
+A web app that turns a plain-text description of something the user needs to do into a structured task with a priority and subtasks, using Claude.
 
-## What it does
-
-Users describe something they need to do in plain text. The AI structures it into a task with subtasks, priorities, and a suggested next step.
-
-**Example:** "I need to prepare for a job interview next week" → structured task with subtasks like Research company, Practice questions, Update CV.
-
-## Structure
-
-```
-/client   React + Vite + TypeScript frontend (port 5173)
-/server   Express + TypeScript backend (port 3001)
-/shared   Shared TypeScript types used by both client and server
-```
-
-## Running the project
-
-```bash
-pnpm dev        # runs client and server in parallel
-```
-
-## Mock vs Live AI
-
-The server has a mock mode to avoid spending tokens during development.
-
-```
-# server/.env
-ANTHROPIC_API_KEY=your_key
-MOCK_AI=true     # true = mock data, false = real Claude API
-```
-
-When `MOCK_AI=true`, the `/parse-task` endpoint returns static data with a 600ms artificial delay. Switch to `false` to use the real Anthropic API.
-
-## Shared types
-
-Types live in `/shared` and are aliased as `@shared/*` in both the client TypeScript config and Vite config. Import as:
-
-```ts
-import { SomeType } from "@shared/types";
-```
+- Use pnpm, not npm. The `package-lock.json` files in `client` and `server` are leftovers.
+- `server/.env` is not in git. It needs `MOCK_AI` and, for live mode, `ANTHROPIC_API_KEY`. Restart the server after changing it.
+- Keep `MOCK_AI=true` during development. Live mode calls the real Claude API and costs money, so only use it to test real AI responses.
+- In Settings, the always-on, disabled notifications switch and the English-only language are intentional placeholders, not bugs.

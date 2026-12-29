@@ -42,7 +42,11 @@ export const TaskInput = ({
         body: JSON.stringify({ input }), // ✅ sends the user's text
       });
 
-      if (!response.ok) throw new Error("Server error");
+      if (!response.ok) {
+        console.error("Server error:", response.status);
+        setError("Couldn't generate a task. Please try again.");
+        return;
+      }
 
       const task: Task = await response.json();
       onTaskGenerated(task); // ✅ sends task up to App

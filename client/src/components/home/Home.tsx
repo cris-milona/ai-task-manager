@@ -6,7 +6,9 @@ import {
   AutoAwesome,
 } from "@mui/icons-material";
 
-import type { Task, Subtask } from "@shared/types";
+import type { Task } from "@shared/types";
+
+import { isTaskCompleted } from "../../data/taskStatus";
 
 import { TaskInput } from "./TaskInput";
 import { StatsCard } from "./StatsCard";
@@ -22,9 +24,7 @@ export const Home = ({ tasks, onTaskGenerated }: HomeProps) => {
   const stats = {
     total: tasks.length,
     highPriority: tasks.filter((t) => t.priority === "High").length,
-    completed: tasks.filter((t) =>
-      t.subtasks?.every((s: Subtask) => s.completed),
-    ).length,
+    completed: tasks.filter(isTaskCompleted).length,
     aiGenerated: tasks.length,
   };
 

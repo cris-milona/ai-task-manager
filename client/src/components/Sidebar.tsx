@@ -16,13 +16,11 @@ import {
   Tooltip,
   IconButton,
 } from "@mui/material";
-import {
-  CheckCircleOutlined as TasksIcon,
-  HomeFilled as HomeIcon,
-  SettingsOutlined as SettingsIcon,
-  AutoAwesome as LogoIcon,
-  Menu,
-} from "@mui/icons-material";
+import TasksIcon from "@mui/icons-material/CheckCircleOutlined";
+import HomeIcon from "@mui/icons-material/HomeFilled";
+import SettingsIcon from "@mui/icons-material/SettingsOutlined";
+import LogoIcon from "@mui/icons-material/AutoAwesome";
+import Menu from "@mui/icons-material/Menu";
 
 const drawerWidth = 260;
 const collapsedWidth = 68;

@@ -1,10 +1,8 @@
 import { Box, Typography, useTheme } from "@mui/material";
-import {
-  Assignment,
-  PriorityHigh,
-  CheckCircle,
-  AutoAwesome,
-} from "@mui/icons-material";
+import Assignment from "@mui/icons-material/Assignment";
+import PriorityHigh from "@mui/icons-material/PriorityHigh";
+import CheckCircle from "@mui/icons-material/CheckCircle";
+import AutoAwesome from "@mui/icons-material/AutoAwesome";
 
 import type { Task } from "@shared/types";
 

@@ -10,7 +10,7 @@ import {
   useTheme,
   Alert,
 } from "@mui/material";
-import { AutoAwesome as AutoAwesomeIcon } from "@mui/icons-material";
+import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 
 import type { Task } from "@shared/types";
 
